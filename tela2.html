@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nós dois</title>
+
+<link rel="stylesheet" href="tela2.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<section class="section hidden">
+
+<h1 class="titulo">
+Nossa Hist<span class="heart">❤</span>ria
+</h1>
+
+<div class="carta">
+
+Meu amor minha princesa eu queria te dizer o quanto eu sou grato por ter vc na minha vida bb de verdade mesmo. Entre tantas pessoas nesse mundo eu tive a sorte de encontrar vc e isso é algo que eu valorizo muito. Estar ao seu lado até aqui..sete meses..tem sido muito especial pra mim e cada conversa nossa..cada momento que a gente passa juntos me faz perceber ainda mais o quanto vc é importante na minha vida, e como eu teeeee amoooooooooooooooooooo. Vc trouxe alegria pros meus dias..trouxe paz pro meu coração e me deu muitos motivos pra sorrir. Eu gosto muito de estar com vc minha bb, e gosto muito da forma como vc faz meus dias ficarem mais leves e felizes como tem sido. Mesmo que ainda tenhamos muitos e muitosss momentos pela frent..eu já sou muito grato por tudo que vivemos até agora. Obrigado por existir amor..obrigado por ser essa pessoa incrível, carinhosa e especial que vc é. Eu espero continuar vivendo muitos momentos mágicos com vc, e continuar construindo nossa história juntos dia após dia.
+
+</div>
+
+<div class="botao-area">
+
+<button onclick="irContagem()">Contagem..</button>
+
+</div>
+
+</section>
+
+
+<script>
+
+/* animação ao rolar */
+
+const elements = document.querySelectorAll(".hidden")
+
+const observer = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show")
+
+}
+
+})
+
+})
+
+elements.forEach(el => observer.observe(el))
+
+
+/* botão */
+
+function irContagem(){
+
+window.location.href="tela3.html"
+
+}
+
+
+/* corações caindo */
+
+function criarCoracao(){
+
+const heart = document.createElement("div")
+
+heart.classList.add("heart-fall")
+
+const cores = ["#7a00ff","#00ff88","#8e2bff"]
+
+heart.style.left = Math.random()*100+"vw"
+
+heart.style.animationDuration = (Math.random()*6+6)+"s"
+
+heart.style.color = cores[Math.floor(Math.random()*cores.length)]
+
+heart.innerHTML="❤"
+
+document.getElementById("hearts").appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},12000)
+
+}
+
+setInterval(criarCoracao,500)
+
+</script>
+
+</body>
+</html>
